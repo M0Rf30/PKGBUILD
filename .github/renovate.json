@@ -20,6 +20,11 @@
   "branchConcurrentLimit": 0,
   "packageRules": [
     {
+      "description": "multikernel tags (7.0-mk5, 7.0.14-mk6): '-mkN' is a release counter, not a semver prerelease",
+      "matchDepNames": ["multikernel/linux"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?-mk(?<build>\\d+)$"
+    },
+    {
       "description": "PKGBUILD bumps merge themselves once the required lint and updpkgsums checks pass",
       "matchManagers": ["custom.regex"],
       "automerge": true,
