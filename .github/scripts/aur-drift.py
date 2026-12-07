@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Compare every PKGBUILD in this repo with the AUR and print a Markdown report.
 
-Prints nothing when repo and AUR agree. Run from the repo root.
+Prints nothing when repo and AUR agree. Run from the repo root. Directories
+listed in .github/obs-only are never published to the AUR and are skipped.
 """
 import json
 import os
@@ -40,7 +41,9 @@ def vercmp(a, b):
 
 
 def main():
-    dirs = sorted(d for d in os.listdir(".") if os.path.isfile(f"{d}/PKGBUILD"))
+    with open(".github/obs-only") as f:
+        obs_only = {line.strip() for line in f if line.strip() and not line.startswith("#")}
+    dirs = sorted(d for d in os.listdir(".") if os.path.isfile(f"{d}/PKGBUILD") and d not in obs_only)
     with ThreadPoolExecutor(8) as ex:
         local = dict(ex.map(srcinfo, dirs))
     broken = [d for d, i in local.items() if i is None]

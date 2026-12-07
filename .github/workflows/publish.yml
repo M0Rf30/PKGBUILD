@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       pkgs: ${{ steps.diff.outputs.pkgs }}
+      aur: ${{ steps.diff.outputs.aur }}
       base: ${{ steps.diff.outputs.base }}
     steps:
       - name: Checkout
@@ -42,20 +43,25 @@ jobs:
             dirs=$(git diff --name-only "$base" HEAD | cut -d/ -f1 | sort -u)
           fi
           pkgs=$(for d in $dirs; do if [[ -f $d/PKGBUILD ]]; then echo "$d"; fi; done | jq -Rnc '[inputs | select(length > 0)]')
-          echo "Packages: $pkgs"
-          echo "pkgs=$pkgs" >>"$GITHUB_OUTPUT"
-          echo "base=${base:-}" >>"$GITHUB_OUTPUT"
+          aur=$(jq -c --rawfile skip .github/obs-only \
+            '($skip | split("\n") | map(select(length > 0 and (startswith("#") | not)))) as $s | map(select(. as $p | $s | index($p) | not))' <<<"$pkgs")
+          echo "Packages: $pkgs (AUR: $aur)"
+          {
+            echo "pkgs=$pkgs"
+            echo "aur=$aur"
+            echo "base=${base:-}"
+          } >>"$GITHUB_OUTPUT"
 
   publish:
     needs: changes
-    if: needs.changes.outputs.pkgs != '[]'
+    if: needs.changes.outputs.aur != '[]'
     runs-on: ubuntu-latest
     concurrency: aur-${{ matrix.pkg }}
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        pkg: ${{ fromJSON(needs.changes.outputs.pkgs) }}
+        pkg: ${{ fromJSON(needs.changes.outputs.aur) }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -69,7 +75,29 @@ jobs:
           base=$(sed -n 's/^pkgbase=\(["'\'']\?\)\([^"'\'' #$]*\)\1.*/\2/p' "${{ matrix.pkg }}/PKGBUILD" | head -1)
           echo "pkgbase=${base:-${{ matrix.pkg }}}" >>"$GITHUB_OUTPUT"
 
+      # A pkgbase someone else maintains rejects the push: skip it instead of
+      # failing, and list it in .github/obs-only if that's permanent.
+      - name: Check AUR ownership
+        id: own
+        env:
+          PKG: ${{ matrix.pkg }}
+          BASE: ${{ steps.meta.outputs.pkgbase }}
+          ME: ${{ secrets.AUR_USERNAME }}
+        run: |
+          set -euo pipefail
+          q=$(cd "$PKG" && bash -c 'source PKGBUILD >/dev/null 2>&1; printf "arg[]=%s&" "${pkgname[@]}"')
+          owner=$(curl -fsS --retry 3 "https://aur.archlinux.org/rpc/v5/info?$q" | jq -r --arg b "$BASE" --arg me "${ME,,}" \
+            '[.results[] | select(.PackageBase == $b)][0] // empty
+             | select(.Maintainer != null and (.Maintainer | ascii_downcase) != $me
+                      and ([.CoMaintainers[]? | ascii_downcase] | index($me) | not))
+             | .Maintainer')
+          if [[ -n $owner ]]; then
+            echo "::warning title=AUR publish skipped::$BASE is maintained by $owner on the AUR; add $PKG to .github/obs-only"
+            echo "skip=true" >>"$GITHUB_OUTPUT"
+          fi
+
       - name: Build commit message
+        if: steps.own.outputs.skip != 'true'
         id: msg
         env:
           PKG: ${{ matrix.pkg }}
@@ -100,6 +128,7 @@ jobs:
           sed -n '/^message<</,/^EOF_MSG/p' "$GITHUB_OUTPUT"
 
       - name: Publish package
+        if: steps.own.outputs.skip != 'true'
         uses: KSXGitHub/github-actions-deploy-aur@v4.2.0
         with:
           pkgname: ${{ steps.meta.outputs.pkgbase }}
