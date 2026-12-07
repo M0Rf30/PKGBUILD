@@ -43,6 +43,31 @@ for d in "$@"; do
   done
   unset want have
 
+  # OBS's PKGBUILD parser hands download_files only source, source_i686 and
+  # source_x86_64, but its recipe runs `makepkg --allsource`, which needs the
+  # other architectures' sources too: fetch those with download_url.
+  svc='<services>
+  <!-- OBS builds offline: fetch the PKGBUILD source=() URLs server-side -->
+  <service name="download_files"/>'
+  while read -r src; do
+    [[ $src == *::* ]] && file=${src%%::*} url=${src#*::} || file=${src##*/} url=$src
+    [[ $url == https://* ]] || continue
+    url=${url#https://}
+    svc+="
+  <service name=\"download_url\">
+    <param name=\"protocol\">https</param>
+    <param name=\"host\">${url%%/*}</param>
+    <param name=\"path\">/${url#*/}</param>
+    <param name=\"filename\">$file</param>
+  </service>"
+  done < <(cd "$REPO/$d" && bash -c 'source PKGBUILD >/dev/null 2>&1; for a in "${arch[@]}"; do [[ $a == x86_64 || $a == i686 ]] && continue; v="source_$a[@]"; printf "%s\n" "${!v}"; done')
+  svc+='
+</services>'
+  if [[ $(osc api "/source/$PRJ/$base/_service" 2>/dev/null) != "$svc" ]]; then
+    echo "  upload _service"; changed=1
+    ((PUSH)) && osc api -X PUT -f <(printf '%s\n' "$svc") "/source/$PRJ/$base/_service?rev=upload" >/dev/null
+  fi
+
   if ((!changed)); then
     echo "  up to date"
   elif ((PUSH)); then
