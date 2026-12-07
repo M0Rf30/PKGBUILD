@@ -3,7 +3,8 @@
 pkgname=aulos-bin
 _pkgname=aulos
 _appid=io.github.m0rf30.Aulos
-pkgver=0.21.0 # renovate: datasource=github-releases depName=M0Rf30/aulos
+# renovate: datasource=github-releases depName=M0Rf30/aulos
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="A modern music player: local library, Subsonic, MPD, podcasts, radio and a MilkDrop visualizer (binary release)"
 arch=(x86_64 aarch64)

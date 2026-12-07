@@ -3,7 +3,8 @@
 pkgname=mandara-bin
 _pkgname="${pkgname%-bin}"
 _appid=org.mandara.studio
-pkgver=0.46.1 # renovate: datasource=github-releases depName=theHamdiz/mandara
+# renovate: datasource=github-releases depName=theHamdiz/mandara
+pkgver=0.46.1
 pkgrel=1
 pkgdesc="GPU-accelerated, design-first Wayland desktop shell for MangoWM, Niri and Hyprland (binary release)"
 arch=(x86_64 aarch64)
