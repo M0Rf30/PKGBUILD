@@ -1,6 +1,7 @@
 # Package directories published to OBS (home:M0Rf30) but never to the AUR,
 # usually because someone else maintains the same pkgbase there.
 # One directory per line; publish.yml and aur-drift.py skip them for the AUR.
+brush-bin
 oh-my-pi-bin
 quill-telegram-bin
 skwir-bin

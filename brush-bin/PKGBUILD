@@ -1,0 +1,22 @@
+# Maintainer: robertfoster
+pkgname=brush-bin
+# renovate: datasource=github-releases depName=reubeno/brush extractVersion=^brush-shell-v(?<version>.*)$
+pkgver=0.5.0
+pkgrel=1
+pkgdesc='Bash/POSIX-compatible shell implemented in Rust (prebuilt)'
+arch=(x86_64 aarch64)
+url='https://github.com/reubeno/brush'
+license=(MIT)
+depends=(glibc libgcc)
+provides=(brush)
+conflicts=(brush)
+install=brush.install
+source_x86_64=("brush-x86_64-$pkgver.tar.gz::$url/releases/download/brush-shell-v$pkgver/brush-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("brush-aarch64-$pkgver.tar.gz::$url/releases/download/brush-shell-v$pkgver/brush-aarch64-unknown-linux-gnu.tar.gz")
+b2sums_x86_64=('b6900a57b88448e049e368a9a06d4527eb4edb9fa3d2348cc0562f158ea3a2c8bf18e4e065c6f63f22c8275f036816ba5d27b0a0cf595928dbc00bb51edc7ccf')
+b2sums_aarch64=('5c8c234014968ffe85a8628159652165ebecdb45eeecb71a7532896a2edb8d0f07155ba33633db3a60ddd6a191bb000669cf8c51da461ea9bdae0c365e4bdbbb')
+
+package() {
+  install -Dm755 brush -t "$pkgdir/usr/bin/"
+  install -Dm644 LICENSE THIRD_PARTY_LICENSES.html -t "$pkgdir/usr/share/licenses/$pkgname/"
+}
