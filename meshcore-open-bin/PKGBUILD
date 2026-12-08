@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=meshcore-open-bin
 _pkgname="${pkgname%-bin}"
-pkgver=99.0.4 # renovate: datasource=github-releases depName=zjs81/meshcore-open extractVersion=^BETA-(?<version>.+)$
+pkgver=99.0.5 # renovate: datasource=github-releases depName=zjs81/meshcore-open extractVersion=^BETA-(?<version>.+)$
 _build=30 # pubspec.yaml build number, part of the asset name; bump it with pkgver
 pkgrel=1
 pkgdesc="Open-source Flutter client for MeshCore LoRa mesh networking devices"
