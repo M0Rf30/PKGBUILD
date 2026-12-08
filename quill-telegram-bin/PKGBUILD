@@ -1,0 +1,81 @@
+# Maintainer: robertfoster
+# Based on the AUR package by qwlp and upstream packaging/aur/make-pkgbuild.py (MIT).
+
+pkgname=quill-telegram-bin
+_pkgname=quill-telegram
+# renovate: datasource=github-releases depName=shinycake/quill extractVersion=^v(?<version>.*)$
+pkgver=2026.1208.7215
+pkgrel=1
+pkgdesc="Independent, unofficial Telegram desktop client written in Rust with GPUI and TDLib"
+arch=(x86_64 aarch64)
+url="https://shinycake.github.io/quill/"
+license=(MIT LGPL-3.0-only LGPL-2.1-or-later BSL-1.0)
+depends=(
+  alsa-lib
+  cairo
+  fontconfig
+  freetype2
+  gcc-libs
+  gdk-pixbuf2
+  glib2
+  glibc
+  gtk3
+  hicolor-icon-theme
+  libpulse
+  libx11
+  libxcb
+  libxcomposite
+  libxdamage
+  libxext
+  libxfixes
+  libxkbcommon
+  libxkbcommon-x11
+  libxrandr
+  libxtst
+  vulkan-driver
+  vulkan-icd-loader
+  wayland
+  zlib
+)
+optdepends=(
+  'webkit2gtk-4.1: bot mini apps'
+  'libsoup3: bot mini apps'
+  'ffmpeg: editing and sending videos, video stickers'
+  'pipewire: screen sharing in calls'
+  'xdg-desktop-portal: screen sharing and file pickers'
+)
+provides=("${_pkgname}")
+conflicts=("${_pkgname}")
+options=(!strip !debug)
+source_x86_64=("quill-linux-x86_64-${pkgver}.tar.gz::https://github.com/shinycake/quill/releases/download/v${pkgver}/quill-linux-x86_64-bundle.tar.gz")
+source_aarch64=("quill-linux-aarch64-${pkgver}.tar.gz::https://github.com/shinycake/quill/releases/download/v${pkgver}/quill-linux-aarch64-bundle.tar.gz")
+sha256sums_x86_64=('3801cb1b59f28ef3978bcde1f152a9e3f33e0f9bc6dc2ebdb4fe5ac67d15af17')
+sha256sums_aarch64=('3d6bcef2e2c9039ce835e04f8db9e3664906fd6872d9f800bbe94122271af3fe')
+
+package() {
+  local _src="${srcdir}/quill-linux-${CARCH}"
+  local _lib="${pkgdir}/usr/lib/${_pkgname}"
+
+  install -d "${_lib}" "${pkgdir}/usr/bin"
+  cp -a --no-preserve=ownership "${_src}/." "${_lib}/"
+  # The bundle's own installer and per-user instructions do not apply here.
+  rm -f "${_lib}/install.sh" "${_lib}/README.txt"
+  rm -rf "${_lib}/share"
+  ln -s "/usr/lib/${_pkgname}/quill" "${pkgdir}/usr/bin/${_pkgname}"
+
+  install -Dm644 "${_src}/share/applications/org.shinycake.quill.desktop" \
+    "${pkgdir}/usr/share/applications/org.shinycake.quill.desktop"
+  sed -i -e "s/^Exec=quill /Exec=${_pkgname} /" -e "s/^Icon=quill$/Icon=${_pkgname}/" \
+    "${pkgdir}/usr/share/applications/org.shinycake.quill.desktop"
+
+  local _icon _size
+  for _icon in "${_src}"/share/icons/hicolor/*/apps/quill.png; do
+    _size=$(basename "$(dirname "$(dirname "${_icon}")")")
+    install -Dm644 "${_icon}" "${pkgdir}/usr/share/icons/hicolor/${_size}/apps/${_pkgname}.png"
+  done
+
+  install -d "${pkgdir}/usr/share/licenses/${pkgname}"
+  ln -s "/usr/lib/${_pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  ln -s "/usr/lib/${_pkgname}/THIRD_PARTY.md" "${pkgdir}/usr/share/licenses/${pkgname}/THIRD_PARTY.md"
+  ln -s "/usr/lib/${_pkgname}/licenses" "${pkgdir}/usr/share/licenses/${pkgname}/licenses"
+}
