@@ -30,15 +30,15 @@ package() {
   install -d "${pkgdir}/opt/${pkgname}/"
 
   # Install Game Files
-  cp -r "${srcdir}/data/prey-linux-x86/"* \
+  cp -R "${srcdir}/data/prey-linux-x86/"* \
     "${pkgdir}/opt/${pkgname}/"
 
   # Install Data Files
-  cp -r "${srcdir}/data/prey-linux-data/"* \
+  cp -R "${srcdir}/data/prey-linux-data/"* \
     "${pkgdir}/opt/${pkgname}/"
 
   # Install Punkbuster Files
-  cp -r "${srcdir}/data/punkbuster-linux-x86/"* \
+  cp -R "${srcdir}/data/punkbuster-linux-x86/"* \
     "${pkgdir}/opt/${pkgname}/"
 
   # Install Default Config

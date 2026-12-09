@@ -33,7 +33,7 @@ package_seeed-voicecard-dkms-git() {
 
   msg2 "Install clean sources"
   mkdir -p "$pkgdir/usr/src/"
-  cp -r "../${_pkg}" "$pkgdir/usr/src/${_pkg}-$pkgver"
+  cp -R "../${_pkg}" "$pkgdir/usr/src/${_pkg}-$pkgver"
 
   msg2 "Install configs"
   mkdir -p "$pkgdir/etc/voicecard" || true

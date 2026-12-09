@@ -27,7 +27,7 @@ package() {
   cd peerflix-server
 
   mkdir -p "$pkgdir/opt/peerflix-server"
-  cp -r dist server node_modules LICENSE "$pkgdir/opt/peerflix-server/"
+  cp -R dist server node_modules LICENSE "$pkgdir/opt/peerflix-server/"
 
   # Clean up
   npm prune --production

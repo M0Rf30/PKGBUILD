@@ -13,7 +13,7 @@ license=('GPL-2.0-or-later')
 package() {
   cd "${srcdir}"
   mkdir -p "${pkgdir}/srv/http/"
-  cp -r "${pkgname}-${pkgver}" "${pkgdir}/srv/http/${pkgname}"
+  cp -R "${pkgname}-${pkgver}" "${pkgdir}/srv/http/${pkgname}"
 }
 
 sha256sums=('3604bb80ab6e1422cebfba699fd8c46f436a17c957a74d0447933783ef3c2af0')

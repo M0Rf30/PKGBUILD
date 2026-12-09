@@ -14,7 +14,7 @@ source=(http://www.remote-exploit.org/content/cupp-$pkgver.tar.gz
 package() {
   # Organize the paths
   mkdir -p "$pkgdir/usr/share/"
-  cp -r "$srcdir/cupp" "$pkgdir/usr/share/"
+  cp -R "$srcdir/cupp" "$pkgdir/usr/share/"
 
   # Create the executable link
   mkdir -p "$pkgdir/usr/bin"

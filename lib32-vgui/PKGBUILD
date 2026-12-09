@@ -18,7 +18,7 @@ package() {
   cd "$srcdir/$pkgname/"
   install -Dm755 lib/vgui.so "$pkgdir/usr/lib32/vgui.so"
   mkdir "$pkgdir/usr/include/"
-  cp -r include "$pkgdir/usr/"
+  cp -R include "$pkgdir/usr/"
 }
 
 sha256sums=('SKIP')

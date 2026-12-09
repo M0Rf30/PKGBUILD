@@ -17,7 +17,7 @@ package() {
   cd "$srcdir/${pkgname%%-git}"
   npm install
   mkdir -p "$pkgdir/usr/lib/node_modules/caliper/"
-  cp -r * "$pkgdir/usr/lib/node_modules/caliper/"
+  cp -R * "$pkgdir/usr/lib/node_modules/caliper/"
   install -Dm775 ../start.sh "$pkgdir/usr/bin/caliper"
 }
 

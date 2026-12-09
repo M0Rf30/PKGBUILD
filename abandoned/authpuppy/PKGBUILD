@@ -16,7 +16,7 @@ options=(!strip)
 package() {
   cd "${srcdir}"
   mkdir -p "$pkgdir/srv/http/"
-  cp -r authpuppy "$pkgdir/srv/http/"
+  cp -R authpuppy "$pkgdir/srv/http/"
   chmod 777 -R "$pkgdir/srv/http/authpuppy/"*
   mkdir -p "$pkgdir/etc/httpd/conf/extra"
   cp httpd-authpuppy.conf "$pkgdir/etc/httpd/conf/extra"

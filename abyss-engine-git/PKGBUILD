@@ -52,7 +52,7 @@ package() {
     cmake --install .
 
   mkdir -p "${pkgdir}/usr/share"
-  cp -r "${srcdir}/opendiablo2" \
+  cp -R "${srcdir}/opendiablo2" \
     "${pkgdir}/usr/share/opendiablo2"
 
   install -Dm755 "${srcdir}/opendiablo2.sh" \
