@@ -2,7 +2,7 @@
 
 pkgname=aulos-bin
 _pkgname=aulos
-_appid=io.github.m0rf30.Aulos
+_appid=io.github.m0rf30.aulos
 # renovate: datasource=github-releases depName=M0Rf30/aulos
 pkgver=0.22.0
 pkgrel=1

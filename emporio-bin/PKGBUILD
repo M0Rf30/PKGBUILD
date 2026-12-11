@@ -2,7 +2,7 @@
 
 pkgname=emporio-bin
 _pkgname=emporio
-_appid=io.github.m0rf30.Emporio
+_appid=io.github.m0rf30.emporio
 # renovate: datasource=github-releases depName=M0Rf30/emporio
 pkgver=0.4.2
 pkgrel=1

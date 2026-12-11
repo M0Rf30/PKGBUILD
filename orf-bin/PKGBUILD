@@ -2,7 +2,7 @@
 
 pkgname=orf-bin
 _pkgname=orf
-_appid=io.github.m0rf30.Orf
+_appid=io.github.m0rf30.orf
 # renovate: datasource=github-releases depName=M0Rf30/orf
 pkgver=0.1.3
 pkgrel=1

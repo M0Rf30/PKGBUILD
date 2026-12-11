@@ -2,7 +2,7 @@
 
 pkgname=sonda-bin
 _pkgname=sonda
-_appid=io.github.m0rf30.Sonda
+_appid=io.github.m0rf30.sonda
 # renovate: datasource=github-releases depName=M0Rf30/sonda
 pkgver=0.2.0
 pkgrel=1
