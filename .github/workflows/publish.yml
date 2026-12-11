@@ -161,10 +161,24 @@ jobs:
           printf '[general]\napiurl = https://api.opensuse.org\n\n[https://api.opensuse.org]\nuser = %s\npass = %s\n' \
             "$OBS_USERNAME" "$OBS_PASSWORD" >~/.config/osc/oscrc
 
-      # Only packages that already exist in the OBS project are synced
+      # Concurrency keeps one waiting run and cancels the older ones, whose
+      # pushes would then never reach OBS: sync every package OBS has, not only
+      # this push's diff. obs-publish.sh skips packages that are up to date.
       - name: Sync to OBS
         env:
-          PKGS: ${{ needs.changes.outputs.pkgs }}
+          MANUAL: ${{ inputs.packages }}
         run: |
-          mapfile -t pkgs < <(jq -r '.[]' <<<"$PKGS")
+          set -euo pipefail
+          if [[ -n "${MANUAL:-}" ]]; then
+            read -ra pkgs <<<"$MANUAL"
+          else
+            declare -A obs=()
+            while read -r name; do obs[$name]=1; done < <(osc api /source/home:M0Rf30 | sed -n 's/.*<entry name="\([^"]*\)".*/\1/p')
+            pkgs=()
+            for f in */PKGBUILD; do
+              d=${f%/PKGBUILD}
+              base=$(sed -n 's/^pkgbase=\(["'\'']\?\)\([^"'\'' #$]*\)\1.*/\2/p' "$f" | head -1)
+              if [[ -v obs[${base:-$d}] ]]; then pkgs+=("$d"); fi
+            done
+          fi
           .github/scripts/obs-publish.sh --push "${pkgs[@]}"
