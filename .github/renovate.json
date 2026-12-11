@@ -47,6 +47,13 @@
     }
   ],
   "customDatasources": {
+    "metacpan": {
+      "description": "Latest CPAN release of a module. Replaces the built-in cpan datasource, whose 5xx errors (frequent on fastapi.metacpan.org) abort the whole run; a custom datasource just skips the dependency",
+      "defaultRegistryUrlTemplate": "https://fastapi.metacpan.org/v1/module/{{packageName}}",
+      "transformTemplates": [
+        "{\"releases\": [{\"version\": version, \"releaseTimestamp\": date}], \"homepage\": \"https://metacpan.org/dist/\" & distribution}"
+      ]
+    },
     "snapcraft": {
       "defaultRegistryUrlTemplate": "https://api.snapcraft.io/v2/snaps/info/{{packageName}}",
       "transformTemplates": [

@@ -83,7 +83,8 @@ Format: `# renovate: datasource=<ds> depName=<dep> [extractVersion=<regex>] [reg
 The fields must appear in that order on the **same line** as the variable.
 
 - Common datasources: `github-releases`, `github-tags`, `git-tags` (with `depName=<git url>`),
-  `forgejo-releases`, `crate`, `pypi`, `npm`, `snapcraft`.
+  `forgejo-releases`, `crate`, `pypi`, `npm`, `custom.snapcraft`, `custom.metacpan`
+  (with `depName=<Perl::Module>`; use it instead of `cpan`, whose server errors abort the whole run).
 - A leading `v` is stripped by default. Override with
   `extractVersion=^release-(?<version>.*)$`.
 - Checksums and `pkgrel` are fixed afterwards by the `updpkgsums` workflow.
