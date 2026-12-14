@@ -59,6 +59,7 @@ still work.
 | [`updpkgsums`](.github/workflows/updpkgsums.yml) | PR | For **every** package changed in the PR: runs `updpkgsums`, resets `pkgrel=1` when `pkgver` changed, validates `.SRCINFO` generation, and commits the result back to the PR. |
 | [`lint`](.github/workflows/lint.yml) | PR | `shellcheck`, `namcap` and `makepkg --printsrcinfo` on the changed packages. |
 | [`publish`](.github/workflows/publish.yml) | push to `main`, manual | Finds **every** package directory touched by the push (all commits, not only the last) and publishes each to the AUR in parallel. The whole directory is mirrored, so patches and service files are published too. |
+| [`git-snapshot`](.github/workflows/git-snapshot.yml) | daily, manual | For VCS packages built on OBS, which builds offline and can't clone: moves a `_commit=<sha> # snapshot: <git url> <branch>` line to the branch head and `pkgver` to its `git describe`, then opens an auto-merging PR. |
 | [`aur-drift`](.github/workflows/drift.yml) | daily, manual | Compares the repo with the AUR and keeps one issue updated with the differences: unpublished or outdated versions, orphaned, flagged or foreign-maintained packages. Run it locally with `python .github/scripts/aur-drift.py`. |
 
 ### Publishing manually
@@ -89,6 +90,8 @@ The fields must appear in that order on the **same line** as the variable.
   `extractVersion=^release-(?<version>.*)$`.
 - Checksums and `pkgrel` are fixed afterwards by the `updpkgsums` workflow.
 - VCS packages (`-git`, `-svn`, …) don't need annotations: their `pkgver()` handles versioning.
+  A `-git` package that OBS builds instead pins a commit tarball with a
+  `_commit=<sha> # snapshot: <git url> <branch>` line, which `git-snapshot` keeps current.
 
 ## Conventions
 

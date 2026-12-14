@@ -3,5 +3,6 @@
 # One directory per line; publish.yml and aur-drift.py skip them for the AUR.
 brush-bin
 oh-my-pi-bin
+papirus-icon-theme-git
 quill-telegram-bin
 skwir-bin

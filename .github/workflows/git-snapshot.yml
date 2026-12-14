@@ -1,0 +1,59 @@
+name: git-snapshot
+
+# OBS builds offline, so VCS packages published there pin a commit tarball:
+#   _commit=<sha> # snapshot: <git url> <branch>
+# This moves _commit to the branch head and pkgver to `git describe` of it,
+# then opens an auto-merging PR; updpkgsums fixes the checksum on the PR and
+# publish syncs the merge to OBS, which rebuilds the package.
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          # A PAT makes the PR trigger the required lint and updpkgsums checks
+          token: ${{ secrets.RENOVATE_TOKEN }}
+
+      - name: Update snapshots
+        env:
+          GH_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          re='^_commit=([0-9a-f]{40}) # snapshot: (\S+) (\S+)'
+          for f in */PKGBUILD; do
+            line=$(grep -E "$re" "$f" || true)
+            [[ -n $line && $line =~ $re ]] || continue
+            pkg=${f%/PKGBUILD} old=${BASH_REMATCH[1]} repo=${BASH_REMATCH[2]} branch=${BASH_REMATCH[3]}
+            new=$(git ls-remote "$repo" "refs/heads/$branch" | cut -f1)
+            [[ -n $new ]] || { echo "::error::$pkg: no $branch in $repo"; exit 1; }
+            if [[ $new == "$old" ]]; then
+              echo "$pkg: up to date ($old)"
+              continue
+            fi
+            # Commits and tags only: describe needs no trees or blobs.
+            tmp=$(mktemp -d)
+            git clone -q --bare --filter=tree:0 --single-branch --branch "$branch" "$repo" "$tmp"
+            ver=$(git -C "$tmp" describe --long --tags --abbrev=7 "$new" | sed 's/\([^-]*-g\)/r\1/;s/-/./g')
+            rm -rf "$tmp"
+            echo "$pkg: $old -> $new ($ver)"
+
+            git checkout -q -B "snapshot/$pkg" "$GITHUB_SHA"
+            sed -i -E "s/^_commit=$old /_commit=$new /; s/^pkgver=[^ #]*/pkgver=$ver/; s/^pkgrel=.*/pkgrel=1/" "$f"
+            git commit -q -m "$pkg: $ver" -- "$f"
+            git push -q --force origin "snapshot/$pkg"
+            if [[ -z $(gh pr list --head "snapshot/$pkg" --state open --json number --jq '.[].number') ]]; then
+              gh pr create --head "snapshot/$pkg" --base main --title "$pkg: $ver" \
+                --body "Snapshot of $repo $branch at $new."
+            fi
+            gh pr merge "snapshot/$pkg" --auto --squash
+            git checkout -q --detach "$GITHUB_SHA"
+          done
