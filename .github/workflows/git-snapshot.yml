@@ -1,7 +1,9 @@
 name: git-snapshot
 
 # OBS builds offline, so VCS packages published there pin a commit tarball:
-#   _commit=<sha> # snapshot: <git url> <branch>
+#   # snapshot: <git url> <branch>
+#   _commit=<sha>
+# (on two lines: OBS keeps trailing comments as part of the value)
 # This moves _commit to the branch head and pkgver to `git describe` of it,
 # then opens an auto-merging PR; updpkgsums fixes the checksum on the PR and
 # publish syncs the merge to OBS, which rebuilds the package.
@@ -28,11 +30,11 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          re='^_commit=([0-9a-f]{40}) # snapshot: (\S+) (\S+)'
+          re=$'^# snapshot: (\\S+) (\\S+)\n_commit=([0-9a-f]{40})$'
           for f in */PKGBUILD; do
-            line=$(grep -E "$re" "$f" || true)
-            [[ -n $line && $line =~ $re ]] || continue
-            pkg=${f%/PKGBUILD} old=${BASH_REMATCH[1]} repo=${BASH_REMATCH[2]} branch=${BASH_REMATCH[3]}
+            lines=$(grep -A1 -E '^# snapshot: ' "$f" || true)
+            [[ $lines =~ $re ]] || continue
+            pkg=${f%/PKGBUILD} repo=${BASH_REMATCH[1]} branch=${BASH_REMATCH[2]} old=${BASH_REMATCH[3]}
             new=$(git ls-remote "$repo" "refs/heads/$branch" | cut -f1)
             [[ -n $new ]] || { echo "::error::$pkg: no $branch in $repo"; exit 1; }
             if [[ $new == "$old" ]]; then
@@ -47,7 +49,7 @@ jobs:
             echo "$pkg: $old -> $new ($ver)"
 
             git checkout -q -B "snapshot/$pkg" "$GITHUB_SHA"
-            sed -i -E "s/^_commit=$old /_commit=$new /; s/^pkgver=[^ #]*/pkgver=$ver/; s/^pkgrel=.*/pkgrel=1/" "$f"
+            sed -i -E "s/^_commit=$old$/_commit=$new/; s/^pkgver=[^ #]*/pkgver=$ver/; s/^pkgrel=.*/pkgrel=1/" "$f"
             git commit -q -m "$pkg: $ver" -- "$f"
             git push -q --force origin "snapshot/$pkg"
             if [[ -z $(gh pr list --head "snapshot/$pkg" --state open --json number --jq '.[].number') ]]; then

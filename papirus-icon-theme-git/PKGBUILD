@@ -10,6 +10,8 @@
 # Built on OBS only (.github/obs-only): the AUR pkgbase belongs to someone else.
 # OBS builds offline, so this pins a commit tarball instead of cloning; the
 # git-snapshot workflow moves _commit and pkgver to upstream's latest master.
+# The annotation sits on its own line: OBS's PKGBUILD parser keeps trailing
+# comments as part of the value, which would break the source URL.
 # No gtk-update-icon-cache dependency: `make install` with DESTDIR builds no
 # cache, and the cache is only a lookup speed-up that the
 # gtk-update-icon-cache pacman hook refreshes wherever that package is present.
@@ -17,7 +19,8 @@
 pkgname=papirus-icon-theme-git
 _pkgname=papirus-icon-theme
 pkgver=20260801.r28.ge37bfc3
-_commit=e37bfc3183379430e26bf46769c7e8cd715a8c10 # snapshot: https://github.com/PapirusDevelopmentTeam/papirus-icon-theme.git master
+# snapshot: https://github.com/PapirusDevelopmentTeam/papirus-icon-theme.git master
+_commit=e37bfc3183379430e26bf46769c7e8cd715a8c10
 pkgrel=1
 epoch=1
 pkgdesc="Pixel perfect icon theme for Linux"
