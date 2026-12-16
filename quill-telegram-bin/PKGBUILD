@@ -4,7 +4,7 @@
 pkgname=quill-telegram-bin
 _pkgname=quill-telegram
 # renovate: datasource=github-releases depName=shinycake/quill extractVersion=^v(?<version>.*)$
-pkgver=2026.1213.7284
+pkgver=2026.1216.7391
 pkgrel=1
 pkgdesc="Independent, unofficial Telegram desktop client written in Rust with GPUI and TDLib"
 arch=(x86_64 aarch64)
@@ -49,8 +49,8 @@ conflicts=("${_pkgname}")
 options=(!strip !debug)
 source_x86_64=("quill-linux-x86_64-${pkgver}.tar.gz::https://github.com/shinycake/quill/releases/download/v${pkgver}/quill-linux-x86_64-bundle.tar.gz")
 source_aarch64=("quill-linux-aarch64-${pkgver}.tar.gz::https://github.com/shinycake/quill/releases/download/v${pkgver}/quill-linux-aarch64-bundle.tar.gz")
-sha256sums_x86_64=('03b1572fa660b6ebd87c77217aba84ca4a12963d05a92f95ae56cd4a89ba0622')
-sha256sums_aarch64=('551fa123f44a6cc29e4673c7c417c0fd5403289d583b106652c530c9a5f50d8b')
+sha256sums_x86_64=('dd6398f665f4212fbb9b08893636a9bdb5a267adef4fc3e4080687f527fd631f')
+sha256sums_aarch64=('d458cfc2ec062e72c0408c01ab13a5c8b7f7d2d574e537e34723a379be5c861a')
 
 package() {
   local _src="${srcdir}/quill-linux-${CARCH}"
