@@ -23,12 +23,10 @@ depends=(
   'zlib'
 )
 makedepends=('squashfs-tools')
-sha256sums=(
-  '480da092d59cdfef84052b3acb70188d64fcae44aabf316ff4095b93c23b4c03'
-  '1104a0d67be19c9c4dfe66605918ab37d950c6e5660f73b3283051871de30b27'
-  '71420954985d07f63c8195d5e6ff12c55ac366d99fd3024846bbdc8463af2579'
-  '4991a25e728da947d59c31d9a790f2edaf04ae073bd267ea2ffcf519fe12f274'
-)
+sha256sums=('480da092d59cdfef84052b3acb70188d64fcae44aabf316ff4095b93c23b4c03'
+            '1104a0d67be19c9c4dfe66605918ab37d950c6e5660f73b3283051871de30b27'
+            '71420954985d07f63c8195d5e6ff12c55ac366d99fd3024846bbdc8463af2579'
+            '4991a25e728da947d59c31d9a790f2edaf04ae073bd267ea2ffcf519fe12f274')
 
 DLAGENTS+=("snap::${BASH_SOURCE[0]%/*}/snap-dlagent.sh %u %o")
 source=("${pkgname}-${pkgver}.squashfs::snap://api.snapcraft.io/v2/snaps/info/orion-desktop"
