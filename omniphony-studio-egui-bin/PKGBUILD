@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=omniphony-studio-egui-bin
 _pkgname="${pkgname%-bin}"
-pkgver=0.7.0 # renovate: datasource=github-releases depName=mgth/Omniphony extractVersion=^v(?<version>\d.+)$
+pkgver=0.8.0 # renovate: datasource=github-releases depName=mgth/Omniphony extractVersion=^v(?<version>\d.+)$
 pkgrel=1
 pkgdesc="Omniphony Studio native (egui) control and 3D visualization UI for the orender spatial audio engine (binary release)"
 arch=('x86_64')
