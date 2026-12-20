@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=rayfish
 pkgver=0.5.23 # renovate: datasource=github-releases depName=rayfish/rayfish
-pkgrel=1
+pkgrel=2
 pkgdesc="P2P mesh VPN powered by iroh"
 arch=('x86_64' 'aarch64')
 url="https://github.com/rayfish/rayfish"
@@ -14,13 +14,13 @@ sha256sums=('0a0d97424a013f79e0a392bb40369435f0ce6e761cbc3f29cf4e81828338e662')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }
 
 build() {
   cd "${pkgname}-${pkgver}"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release
 }

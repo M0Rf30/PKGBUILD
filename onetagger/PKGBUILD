@@ -3,7 +3,7 @@
 
 pkgname=onetagger
 pkgver=1.7.0 # renovate: datasource=github-tags depName=Marekkon5/onetagger
-pkgrel=2
+pkgrel=3
 pkgdesc="Cross-platform music tagger with Beatport, Discogs, Musicbrainz, Spotify, Traxsource and many other services support."
 arch=('aarch64' 'x86_64')
 url="https://onetagger.github.io/"
@@ -23,7 +23,7 @@ prepare() {
   pnpm i
   popd
 
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }
 
@@ -35,7 +35,7 @@ build() {
   popd
 
   CFLAGS+=" -ffat-lto-objects"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release --all-features
 }

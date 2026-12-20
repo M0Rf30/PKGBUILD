@@ -2,7 +2,7 @@
 
 pkgname=lactea
 pkgver=0.3.7 # renovate: datasource=github-releases depName=M0Rf30/lactea extractVersion=^v(?<version>.*)$
-pkgrel=1
+pkgrel=2
 pkgdesc="MilkDrop 2 / 3 and projectM-compatible music visualizer on wgpu, with C library"
 arch=(x86_64 aarch64)
 url="https://github.com/M0Rf30/lactea"
@@ -33,13 +33,13 @@ sha256sums=('ffe8c50c2141124615ed5524c00f137a3c34b6f0f8828e8efa85ca83b60bf8b8')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
   cd "${pkgname}-${pkgver}"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release -p lactea-app -p lactea-capi
 }

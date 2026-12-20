@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=netsukuku-rs
 pkgver=0.1.9 # renovate: datasource=github-tags depName=M0Rf30/netsukuku-rs
-pkgrel=1
+pkgrel=2
 pkgdesc="Rust reimplementation of the Netsukuku mesh routing protocol: QSPN v2, Hooking, Coordinator, PeerServices, ANDNA"
 arch=('x86_64' 'aarch64')
 url="https://github.com/M0Rf30/netsukuku-rs"
@@ -17,13 +17,13 @@ sha256sums=('cb852975588afaac1b909a861d4ff09a783719b52e42ed038bbf755873eeaa85')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }
 
 build() {
   cd "${pkgname}-${pkgver}"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   export CARGO_TARGET_DIR=target
   export RUSTFLAGS="${RUSTFLAGS-} --remap-path-prefix=${srcdir}=/ --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/"
   cargo build --frozen --profile dist -p ntkd

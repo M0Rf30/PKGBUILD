@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=rmpd-git
 pkgver=r249.dc9a30b
-pkgrel=1
+pkgrel=2
 pkgdesc="A flexible, powerful, server-side application for playing music"
 arch=('x86_64' 'aarch64')
 url="https://github.com/M0Rf30/rmpd"
@@ -25,7 +25,7 @@ pkgver() {
 
 prepare() {
   cd "${srcdir}/${pkgname}"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
 
   # Use system SQLite instead of bundled
   sed -i 's/rusqlite = { version = "0.38", features = \["bundled"\] }/rusqlite = "0.38"/' Cargo.toml
@@ -35,14 +35,14 @@ prepare() {
 
 build() {
   cd "${srcdir}/${pkgname}"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   export CARGO_TARGET_DIR=target
   cargo build --release --all-features
 }
 
 check() {
   cd "${srcdir}/${pkgname}"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   cargo test --release --all-features
 }
 

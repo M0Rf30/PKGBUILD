@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=codanna
 pkgver=0.18.0 # renovate: datasource=github-tags depName=bartolli/codanna
-pkgrel=1
+pkgrel=2
 pkgdesc="X-ray vision for your agent - Code assistant with understanding of functions, relationships, and implementations"
 arch=('x86_64')
 url="https://github.com/bartolli/codanna"
@@ -14,13 +14,13 @@ sha256sums=('0a98241d0abea775eadb8849a9d9fc3b25408c3f93c585b5d6973cdd250270d8')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }
 
 build() {
   cd "${pkgname}-${pkgver}"
-  export RUSTUP_TOOLCHAIN=stable
+  export PATH="/usr/bin:${PATH}"
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release --all-features
 }
