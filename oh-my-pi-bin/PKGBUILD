@@ -4,7 +4,7 @@
 pkgname=oh-my-pi-bin
 _pkgname=oh-my-pi
 # renovate: datasource=github-releases depName=can1357/oh-my-pi extractVersion=^v(?<version>.*)$
-pkgver=19.8.6
+pkgver=19.8.8
 pkgrel=1
 pkgdesc="Coding agent with the IDE wired in (release binary)"
 arch=(x86_64 aarch64)
@@ -30,8 +30,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/can1357/oh-my-pi/v
 source_x86_64=("omp-x86_64-${pkgver}::https://github.com/can1357/oh-my-pi/releases/download/v${pkgver}/omp-linux-x64")
 source_aarch64=("omp-aarch64-${pkgver}::https://github.com/can1357/oh-my-pi/releases/download/v${pkgver}/omp-linux-arm64")
 sha256sums=('16c45f9d667442781f03fa198914cc39abcaa48ec5ed8f644643e554ca2fbf63')
-sha256sums_x86_64=('db61442cb892ff15771242432255121a56adc16f8204dbe0f4fd8dc042e36d14')
-sha256sums_aarch64=('f10129bb10f23627e532d045ea83163c5e6d02ed6d9c2579377f43488cc2f1db')
+sha256sums_x86_64=('a6a53f1c4f9df12cb8d0b26ab323add15ac4e8fb8e1f1f35edfeb81c00d5608b')
+sha256sums_aarch64=('6aed84be2ba49110eaae078edf0b4a7be1e9a7a77a034b0824ebaabcc88e9163')
 
 package() {
   install -Dm755 "${srcdir}/omp-${CARCH}-${pkgver}" "${pkgdir}/usr/bin/omp"
