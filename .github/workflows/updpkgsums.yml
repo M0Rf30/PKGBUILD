@@ -39,7 +39,8 @@ jobs:
       - name: Commit
         if: ${{ env.pkgbuilds != '' }}
         env:
-          BOT_EMAIL: renovate@whitesourcesoftware.com
+          # Same email as RENOVATE_GIT_AUTHOR in renovate.yml
+          BOT_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
           set -euo pipefail
           git add -- '*/PKGBUILD'
