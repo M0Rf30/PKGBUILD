@@ -19,17 +19,6 @@ source=("${url}/releases/download/${pkgver}/devilutionx-src.tar.xz"
   "${url}-assets/releases/download/v4/ru.mpq"
 )
 
-prepare() {
-  # fmt 12: fmt/core.h no longer provides fmt::format
-  cd "${pkgbase}-src-${pkgver}"
-  grep -rlZ 'fmt/core\.h' Source dist/sdl_audiolib-src |
-    xargs -0 sed -i 's|<fmt/core\.h>|<fmt/format.h>|'
-
-  # integer scaling: avoid SIGFPE when the saved resolution exceeds the desktop
-  sed -i 's|int factor = std::min(mode.w / width, mode.h / height);|int factor = std::max(1, std::min(mode.w / width, mode.h / height));|' \
-    Source/utils/display.cpp
-}
-
 build() {
   cmake -S "${pkgbase}-src-${pkgver}" \
     -DCMAKE_BUILD_TYPE=Release \
@@ -39,7 +28,7 @@ build() {
     -DCPACK=ON \
     -Bbuild
 
-  cmake --build build -j $(getconf _NPROCESSORS_ONLN)
+  cmake --build build -j "$(getconf _NPROCESSORS_ONLN)"
 }
 
 package_devilutionx() {
