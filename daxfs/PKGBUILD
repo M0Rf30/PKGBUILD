@@ -3,8 +3,8 @@
 pkgbase=daxfs
 pkgname=daxfs-utils
 # renovate: datasource=github-tags depName=multikernel/daxfs
-pkgver=0.1.0
-pkgrel=3
+pkgver=0.2.0
+pkgrel=1
 pkgdesc="DAX-based filesystem for multikernel and multi-host shared memory (mkdaxfs and daxfs-inspect)"
 arch=(x86_64 aarch64 riscv64)
 url="https://github.com/multikernel/daxfs"
@@ -22,4 +22,4 @@ package() {
   cd "$pkgbase-$pkgver/tools"
   install -Dm755 -t "$pkgdir/usr/bin" mkdaxfs daxfs-inspect
 }
-sha256sums=('d9e0f9b5aee1f1a707f9b09bac9222a21ab34afebf10eedbbb1554ed69d970ed')
+sha256sums=('7cf8b3cb4621fbe4fe45f80a459a3bf217a9fe18058ee771590cb4b95bb4d2c5')
